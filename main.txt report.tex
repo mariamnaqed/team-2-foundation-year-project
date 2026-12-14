@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+
+\definecolor{parkd}{HTML}{0F766E}
+\definecolor{parkdlight}{HTML}{E6F4F1}
+
+\titleformat{\section}{\Large\bfseries\color{parkd}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{parkd}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small PARKD -- Phase 2 Presentation Report}
+\rhead{\small European University in Egypt}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ---------- Title page ----------
+\begin{titlepage}
+  \centering
+  \vspace*{2.5cm}
+  {\Huge\bfseries\color{parkd} PARKD\par}
+  \vspace{0.4cm}
+  {\LARGE Smart University Parking System\par}
+  \vspace{1.2cm}
+  {\Large Report on the Phase~2 Project Presentation\par}
+  \vspace{0.3cm}
+  {\large Weeks 1--12 \quad$\bullet$\quad European University in Egypt (EUE)\par}
+  \vspace{2cm}
+  \begin{tabular}{rl}
+    \textbf{Project Manager:} & Mariam Naqed \\[4pt]
+    \textbf{Team:} & Mohamed, Mahmoud, Malak, Joyce, Mohaned \\[4pt]
+    \textbf{Supervisors:} & Dr.\ Taraggy and Dr.\ Youstina \\
+  \end{tabular}
+  \vfill
+  {\large \today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------- 1 ----------
+\section{Introduction}
+PARKD is a smart parking application designed to help European University in Egypt (EUE) students find and reserve available parking spaces easily. It aims to reduce the time spent searching for parking, minimize traffic congestion, and improve the overall parking experience.
+
+The application also allows students to access their bookings through QR codes and report blocked cars. In Phase 2, our team focused on planning, designing, and developing the application prototype using simulated parking data.
+
+% ---------- 2 ----------
+\section{Project Charter}
+
+\subsection{Purpose}
+\begin{itemize}
+  \item \textbf{Problem:} EUE students struggle to find free parking, which
+        wastes time and adds congestion.
+  \item \textbf{Users:} students who drive to campus.
+  \item \textbf{Aim:} let users check availability, book a space, show a QR
+        code, report a blocked car and view fines.
+\end{itemize}
+
+\subsection{Objectives}
+The objectives describe what our team aims to achieve and implement in the
+PARKD application prototype (using simulated parking data):
+\begin{enumerate}
+  \item Develop the eight-screen mobile application prototype.
+  \item Provide parking availability and reservation features.
+  \item Implement booking management and QR code access.
+  \item Add blocked-car reporting.
+  \item Include fines, payment methods and user profile features.
+  \item Complete the project planning, development, testing and documentation
+        activities.
+\end{enumerate}
+
+\subsection{Success Criteria}
+Success is judged in two ways: whether we built the project correctly, and
+whether the prototype addresses the right problem. Both views follow from the
+objectives above. As PARKD is currently a prototype using simulated parking
+data, business success is assessed at prototype level, and no claim is made
+that real students are already using the system or that traffic has been
+reduced.
+
+\medskip
+\noindent\textbf{\color{parkd}A. Project Success }
+\begin{itemize}
+  \item Complete and demonstrate all eight application screens.
+  \item Successfully demonstrate the main booking journey (Login
+        $\rightarrow$ Home $\rightarrow$ Book Parking $\rightarrow$ My
+        Bookings with QR) in one live demo.
+  \item Achieve at least 90\% of planned functional test cases passed.
+  \item Complete the project deliverables by Week~12.
+\end{itemize}
+
+\medskip
+\noindent\textbf{\color{parkd}B. Business Success }
+\begin{itemize}
+  \item Address the parking difficulties faced by EUE students.
+  \item Provide useful parking availability and reservation services.
+  \item Make reporting blocked vehicles easier.
+  \item Support a more organized and convenient campus parking experience.
+\end{itemize}
+
+\subsection{Scope}
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[Included] Phase~2 documents (Tasks 1--8) and the 8-screen prototype:
+        Login, Create Account, Home Dashboard, Book Parking, My Bookings,
+        Report Blocked Car, Fines \& Payments, Profile.
+  \item[Excluded] Real sensors or cameras, GPS, Google Maps, automatic gate QR
+        scanning, live infrastructure and real payments.
+  \item[Future] Live sensor data, gate scanning, push notifications.
+\end{description}
+
+\subsection{Milestones, Team and Sign-off}
+\begin{table}[H]
+\centering
+\caption{Charter milestones.}
+\begin{tabularx}{0.85\textwidth}{@{}llY@{}}
+\toprule
+\textbf{Week} & \textbf{Milestone} & \textbf{Status on slide} \\
+\midrule
+1  & Requirements & Completed \\
+2  & Planning & Completed \\
+5  & UI/UX Design & Completed \\
+10 & Flutter \& Database Development & Completed \\
+11 & Integration \& Testing & Completed \\
+12 & Final Documentation \& Project Presentation & Completed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Project acceptance was obtained from Dr.\ Taraggy and Dr.\ Youstina.
+
+% ---------- 3 ----------
+\section{Prototype Design: the 8 Screens}
+\begin{table}[H]
+\centering
+\caption{The eight PARKD screens.}
+\begin{tabularx}{\textwidth}{@{}cllY@{}}
+\toprule
+\textbf{\#} & \textbf{Screen} & \textbf{Purpose} \\
+\midrule
+1 & Login & Student login with ID/email and password \\
+2 & Create Account & Register with student details and plate photo \\
+3 & Home Dashboard & Availability overview and quick actions \\
+4 & Book Parking & Pick times and an available space \\
+5 & My Bookings & Active/past bookings, QR code, extend or cancel \\
+6 & Report Blocked Car & Scan or enter plate, add required photo \\
+7 & Fines \& Payments & View fines, history and payment methods \\
+8 & Profile & Personal info, vehicle details and settings \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Key features:}
+\begin{itemize}
+  \item Parking availability shown from reservation data.
+  \item Easy reservation with time selection.
+  \item QR code for entry verification.
+  \item Violation reports (photo required).
+  \item Multiple payment methods (Apple Pay, Visa, Mobile Wallet).
+  \item Profile and vehicle management.
+\end{itemize}
+% ---------- 4 ----------
+\section{Project Plan}
+
+\subsection{Gantt Chart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{gantt-chart .png.png}
+    \caption{PARKD Project Gantt Chart}
+    \label{fig:gantt}
+\end{figure}
+
+The Gantt chart compares planned and actual schedules across Weeks 1--12 for
+eight activities: Requirements, Planning, Design, Flutter Development, Database
+Development, Integration, Testing, and Documentation \& Acceptance, with
+milestones marked.
+
+\subsection{PERT Estimates}
+Expected time is computed with
+\[
+  T_E = \frac{O + 4M + P}{6}
+\]
+where $O$, $M$ and $P$ are the optimistic, most likely and pessimistic
+estimates.
+
+\begin{table}[H]
+\centering
+\caption{PERT table.}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+\textbf{ID} & \textbf{Activity} & \textbf{O} & \textbf{M} & \textbf{P} & $\mathbf{T_E}$ \\
+\midrule
+A & Requirements               & 2  & 3  & 4  & 3  \\
+B & Planning                   & 2  & 4  & 6  & 4  \\
+C & Design                     & 6  & 8  & 10 & 8  \\
+D & Flutter Development        & 10 & 15 & 20 & 15 \\
+E & Database Development       & 10 & 15 & 20 & 15 \\
+F & Integration                & 4  & 6  & 8  & 6  \\
+G & Testing                    & 3  & 5  & 7  & 5  \\
+H & Documentation \& Acceptance & 2  & 3  & 4  & 3  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Network Diagram and Critical Path}
+Flutter and Database Development run in parallel after Design, and both have
+the same duration, so there are two equal critical paths of 44 days:
+\[
+  3 + 4 + 8 + 15 + 6 + 5 + 3 = 44 \text{ days.}
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/network-diagram.png}
+    \caption{PARKD Project Network Diagram and Critical Path.}
+    \label{fig:network-diagram}
+\end{figure}
+
+
+
+% ---------- 5 ----------
+\section{Stakeholders}
+\begin{table}[H]
+\centering
+\caption{Stakeholder analysis.}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+ & \textbf{EUE students (affected)} & \textbf{Project team (decides)} \\
+\midrule
+\textbf{Interest} & Finding a free space quickly, clear availability, fair
+  handling of blocked cars & Deliver Phase~2 on time and demonstrate all 8
+  screens \\[4pt]
+\textbf{Influence} & Medium: feedback shapes the screens; one student signs
+  the charter & High: decides the plan, the features and who does what \\[4pt]
+\textbf{Engagement} & A student reviews the prototype and gives feedback after
+  the demo & Regular check-ins; each member reports on their own tasks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+EUE staff are not listed as stakeholders because they have their own private
+parking.
+
+% ---------- 6 ----------
+\section{Risk Register}
+Four risks are logged, all currently open.
+
+\begin{table}[H]
+\centering
+\caption{Risk list (cause $\rightarrow$ event $\rightarrow$ effect).}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{ID} & \textbf{Risk} & \textbf{Response} \\
+\midrule
+R1 & Team member unavailable (illness, exams) $\rightarrow$ task is late
+   $\rightarrow$ critical-path activity slips and the Week~12 deadline is at
+   risk & Pair members on each task so someone can cover \\[4pt]
+R2 & Team adds extras (sensors, GPS, Google Maps) $\rightarrow$ scope grows
+   $\rightarrow$ deadlines are missed & Keep to the 8 screens in the charter;
+   list extras as future enhancements \\[4pt]
+R3 & Simulated data looks unrealistic $\rightarrow$ availability seems wrong
+   in the demo $\rightarrow$ prototype is not believed & Use one agreed sample
+   data set and state clearly that data and payments are simulated \\[4pt]
+R4 & File or device fails on presentation day $\rightarrow$ demo is delayed
+   $\rightarrow$ time is lost in Week~12 & Keep a backup copy and screenshots;
+   rehearse before the presentation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------- 7 ----------
+\section{Software Development Life Cycle}
+The team uses an \textbf{iterative} life cycle. Phase~1 showed a 6-screen
+concept that was later updated to 8 screens, so work proceeds in rounds: plan,
+build a few screens, test, improve. This suits a team of six with a fixed
+Week~12 deadline and allows changes after feedback.
+
+\begin{table}[H]
+\centering
+\caption{Activities in each SDLC stage.}
+\begin{tabularx}{\textwidth}{@{}clY@{}}
+\toprule
+\textbf{\#} & \textbf{Stage} & \textbf{What the team did} \\
+\midrule
+1 & Planning     & Charter, stakeholders, Gantt chart, network diagram, PERT, risk list \\
+2 & Requirements & Student parking photos from the EUE group; problem and idea chosen in Phase~1 \\
+3 & Design       & 8-screen app design; simulated parking data \\
+4 & Build        & Prototype screens built in the order of the Gantt chart \\
+5 & Testing      & Test cases for all 8 screens; bugs logged and fixed \\
+6 & Acceptance   & Real user (EUE student) and supervisor sign-off \\
+7 & Review       & Lessons learned; future list: sensors, GPS, gate scanning \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------- 8 ----------
+\section{Team Evidence}
+
+\subsection{Contribution per Member}
+\begin{table}[H]
+\centering
+\caption{Contributions and hours (P = planned, A = actual).}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYc@{}}
+\toprule
+\textbf{Member} & \textbf{Tasks and screens} & \textbf{Evidence} & \textbf{Hours P/A} \\
+\midrule
+Mariam  & Charter, stakeholders, Create Account & Charter and Stakeholders slides & 2 / 3 \\
+Mohamed & Gantt chart, Book Parking, My Bookings & Gantt chart slide & 3 / 4 \\
+Mahmoud & Network diagram, critical path, Report Blocked Car, Fines \& Payments & Network diagram slide & 4 / 5 \\
+Malak   & Risk list, SDLC, Home Dashboard & Risk list and SDLC slides & 2 / 3 \\
+Joyce   & PERT estimates, Profile & PERT slide & 2 / 3 \\
+Mohaned & Progress report, contribution, Login & Team evidence slides & 2 / 3 \\
+\midrule
+\textbf{Total} & & & \textbf{15 / 21} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Progress Report}
+\begin{table}[H]
+\centering
+\caption{Planned milestones versus status.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Week} & \textbf{Planned milestone} & \textbf{Status} \\
+\midrule
+1   & Requirements          & Completed \\
+2   & Planning              & Completed \\
+3-5 & Design               & Completed \\
+6-10 & Flutter development  & Completed \\
+6-10 & Database development & Completed \\
+10-11 & Integration           & Completed \\
+11-12  & Testing               & Completed \\
+12     & Documentation and Acceptance & Completed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decisions and Issues}
+\begin{itemize}
+  \item Smart Parking was chosen over the AI Learning idea in Phase~1.
+  \item The app design was updated from 6 screens to 8 screens.
+  \item The first version uses simulated parking data.
+  \item Students are the affected users; staff have private parking.
+  \item \textbf{Issues:} no major outstanding issues; all identified issues
+        have been resolved.
+\end{itemize}
+% ---------- 9 ----------
+\section{Conclusion}
+PARKD Phase 2 successfully transformed our idea into a planned and designed parking application prototype. Throughout this phase, our team completed the project planning, UI design, development tasks, risk analysis, and documentation.
+
+The project provides a practical solution to parking challenges at EUE by making parking easier, faster, and more organized. Our work establishes a strong foundation for future development and improvements.
+
+\end{document}
